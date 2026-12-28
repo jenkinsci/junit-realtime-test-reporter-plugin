@@ -73,9 +73,9 @@ public class RealtimeTestResultAction extends AbstractRealtimeTestResultAction {
         return new JUnitParser(archiver.isKeepLongStdio(), true).parse(getGlob(archiver), this.owner, null, TaskListener.NULL);
     }
 
-    private String getGlob(final JUnitResultArchiver archiver) {
+    private String getGlob(final JUnitResultArchiver archiver) throws IOException, InterruptedException {
 
-        String glob = archiver.getTestResults();
+        String glob = this.owner.getEnvironment(TaskListener.NULL).expand(archiver.getTestResults());
         // Ensure the GLOB work recursively
         if (this.owner instanceof MatrixBuild) {
 
